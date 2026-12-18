@@ -94,6 +94,16 @@ print(watermark_extract)
 >This is a watermark
 
 
+## 常见问题
+
+### 在 Word 里复制后为什么解密失败？在记事本里为什么显示成方框？
+
+- 水印用两个零宽字符表示 0 和 1，默认是 `U+2060`（WORD JOINER）和 `U+2061`（FUNCTION APPLICATION）。
+- 旧版本用 `U+FEFF` 表示 1。Word 会把 `U+FEFF` 当作 BOM 丢弃，复制后所有 1 位都丢了，解密只能得到错误结果；`U+200B`、`U+200C`、`U+200D` 同样会被 Word 在复制时丢弃。现在默认改用 `U+2061`，在 Word 里复制/粘贴后水印仍然完整；用默认参数也仍然能提取旧版本生成的文本。
+- 记事本、Sublime 等编辑器可能把零宽字符显示成小方框，这是编辑器自身的显示方式，不影响内容。只要是从文件复制粘贴，而不是手动重新输入，水印就能保留。
+- 需要自定义字符时可以用 `TextBlindWatermark(pwd, chr0=..., chr1=...)`，但 Word 场景请避开上面提到的四个会被丢弃的字符。
+
+
 ## 相关项目
 
 HideInfo：[https://github.com/guofei9987/HideInfo](https://github.com/guofei9987/HideInfo)

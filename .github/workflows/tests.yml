@@ -21,6 +21,7 @@ jobs:
       - name: Run tests and collect coverage
         run: |
           pip install .
+          python -m unittest discover -s tests -v
           python examples/example.py
           python examples/example_old.py
       #        pytest --cov .
