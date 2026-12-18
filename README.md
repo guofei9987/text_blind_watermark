@@ -81,6 +81,16 @@ print(watermark_extract)
 > Output: `This is watermark`
 
 
+## FAQ
+
+### Why does extraction fail after copying text through Microsoft Word? Why does Notepad show boxes?
+
+- The watermark encodes 0 and 1 with two zero-width characters: `U+2060` (WORD JOINER) and `U+2061` (FUNCTION APPLICATION) by default.
+- Older versions used `U+FEFF` for 1. Word treats `U+FEFF` as a byte order mark and drops it on copy, so every 1 bit is lost and extraction returns garbage. `U+200B`, `U+200C` and `U+200D` are dropped by Word on copy as well. The default is now `U+2061`, which survives copy/paste in Word; text watermarked by older versions is still extracted with the default settings.
+- Notepad, Sublime and similar editors may render zero-width characters as small boxes. That is only how the editor displays them; the watermark stays intact as long as the text is copied from the file instead of being retyped.
+- Custom characters are still supported with `TextBlindWatermark(pwd, chr0=..., chr1=...)`, but avoid the four characters Word drops listed above.
+
+
 ## 🔗 Related Project: [HideInfo](https://github.com/guofei9987/HideInfo)
 
 
